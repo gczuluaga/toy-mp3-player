@@ -8,7 +8,7 @@ Abre **[manual-mp3.html](manual-mp3.html)** en el navegador (descárgalo y ábre
 |---|---|---|
 | 1 | Programar la Pro Mini y hacer parpadear un LED | `1-led/` |
 | 2 | Leer los 3 botones y usar el monitor serial | `2-botones/` |
-| 3 | Texto en la pantalla OLED | próximamente |
+| 3 | Texto en la pantalla OLED con la librería U8g2 | `3-pantalla/` |
 | 4 | Sonar una canción con el DFPlayer | próximamente |
 | 5 | Volumen con la perilla y todo junto | próximamente |
 

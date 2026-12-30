@@ -61,7 +61,7 @@ footer{background:var(--pcb);color:#dfe7fb}
 .stage{background:var(--pcb);color:#fff}.stage p,.stage figcaption{color:#dfe7fb}
 .next{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
 .next li{background:rgba(255,255,255,.12);border-radius:99px;padding:8px 14px}
-.next li:nth-child(3){background:#fff;color:var(--pcb);font-weight:700}
+.next li:nth-child(4){background:#fff;color:var(--pcb);font-weight:700}
 .glow{animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.glow{animation:none}}
@@ -129,7 +129,7 @@ footer{background:var(--pcb);color:#dfe7fb}
 </header>
 
 <nav class="scroll band" style="padding-block:12px" aria-label="Secciones">
- <a href="#kit">Qué necesitan</a><a href="#compu">El computador</a><a href="#ftdi">Conectar el adaptador</a><a href="#blink">Primer programa</a><a href="#led">LED en la protoboard</a><a href="#retos">Retos</a><a href="#falla">Si algo falla</a><a href="#etapa2"><b>Etapa 2: botones</b></a>
+ <a href="#kit">Qué necesitan</a><a href="#compu">El computador</a><a href="#ftdi">Conectar el adaptador</a><a href="#blink">Primer programa</a><a href="#led">LED en la protoboard</a><a href="#retos">Retos</a><a href="#falla">Si algo falla</a><a href="#etapa2"><b>Etapa 2: botones</b></a><a href="#etapa3">Etapa 3: pantalla</a>
 </nav>
 
 <section class="band" id="kit">
@@ -958,11 +958,247 @@ footer{background:var(--pcb);color:#dfe7fb}
  </div>
 </section>
 
+<section class="band stage" id="etapa3">
+ <div class="wrap">
+  <div>
+   <h2 style="color:#fff">Etapa 3: texto en la pantalla</h2>
+   <p>Hasta ahora la Pro Mini solo podía escribir en el computador. Con la pantalla OLED, el MP3 va a mostrar sus propios mensajes.</p>
+   <div class="goal"><b>Meta:</b> que la pantalla salude y que después muestre el número de la canción al presionar los botones.</div>
+  </div>
+  <figure style="margin-top:28px;max-width:960px">
+   <svg viewBox="0 0 680 440" role="img" aria-label="Cuatro cables entre la Pro Mini y la pantalla: GND con GND, VCC con VDD, A5 con SCK y A4 con SDA. A4 y A5 están hacia adentro de la placa.">
+<rect x="14" y="14" width="652" height="412" rx="12" fill="#f3efe6" stroke="#d8d1c2" stroke-width="2"/>
+<rect x="44" y="34" width="346" height="146" rx="8" fill="#2350a8" stroke="#173a80" stroke-width="2"/>
+<rect x="26" y="66" width="20" height="82" rx="3" fill="#1b1f27"/>
+<circle cx="66.0" cy="48" r="5.5" fill="#f5d36b"/>
+<text x="66.0" y="67" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">TX</text>
+<circle cx="66.0" cy="166" r="5.5" fill="#f5d36b"/>
+<text x="66.0" y="153" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">RAW</text>
+<circle cx="93.5" cy="48" r="5.5" fill="#f5d36b"/>
+<text x="93.5" y="67" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">RX</text>
+<circle cx="93.5" cy="166" r="5.5" fill="#f5d36b"/>
+<text x="93.5" y="153" font-size="10" fill="#fff" text-anchor="middle" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">GND</text>
+<circle cx="121.0" cy="48" r="5.5" fill="#f5d36b"/>
+<text x="121.0" y="67" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">RST</text>
+<circle cx="121.0" cy="166" r="5.5" fill="#f5d36b"/>
+<text x="121.0" y="153" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">RST</text>
+<circle cx="148.5" cy="48" r="5.5" fill="#f5d36b"/>
+<text x="148.5" y="67" font-size="10" fill="#fff" text-anchor="middle" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">GND</text>
+<circle cx="148.5" cy="166" r="5.5" fill="#f5d36b"/>
+<text x="148.5" y="153" font-size="10" fill="#fff" text-anchor="middle" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">VCC</text>
+<circle cx="176.0" cy="48" r="5.5" fill="#f5d36b"/>
+<text x="176.0" y="67" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">2</text>
+<circle cx="176.0" cy="166" r="5.5" fill="#f5d36b"/>
+<text x="176.0" y="153" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">A3</text>
+<circle cx="203.5" cy="48" r="5.5" fill="#f5d36b"/>
+<text x="203.5" y="67" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">3</text>
+<circle cx="203.5" cy="166" r="5.5" fill="#f5d36b"/>
+<text x="203.5" y="153" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">A2</text>
+<circle cx="231.0" cy="48" r="5.5" fill="#f5d36b"/>
+<text x="231.0" y="67" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">4</text>
+<circle cx="231.0" cy="166" r="5.5" fill="#f5d36b"/>
+<text x="231.0" y="153" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">A1</text>
+<circle cx="258.5" cy="48" r="5.5" fill="#f5d36b"/>
+<text x="258.5" y="67" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">5</text>
+<circle cx="258.5" cy="166" r="5.5" fill="#f5d36b"/>
+<text x="258.5" y="153" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">A0</text>
+<circle cx="286.0" cy="48" r="5.5" fill="#f5d36b"/>
+<text x="286.0" y="67" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">6</text>
+<circle cx="286.0" cy="166" r="5.5" fill="#f5d36b"/>
+<text x="286.0" y="153" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">13</text>
+<circle cx="313.5" cy="48" r="5.5" fill="#f5d36b"/>
+<text x="313.5" y="67" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">7</text>
+<circle cx="313.5" cy="166" r="5.5" fill="#f5d36b"/>
+<text x="313.5" y="153" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">12</text>
+<circle cx="341.0" cy="48" r="5.5" fill="#f5d36b"/>
+<text x="341.0" y="67" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">8</text>
+<circle cx="341.0" cy="166" r="5.5" fill="#f5d36b"/>
+<text x="341.0" y="153" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">11</text>
+<circle cx="368.5" cy="48" r="5.5" fill="#f5d36b"/>
+<text x="368.5" y="67" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">9</text>
+<circle cx="368.5" cy="166" r="5.5" fill="#f5d36b"/>
+<text x="368.5" y="153" font-size="10" fill="#b9c9ee" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">10</text>
+<rect x="290" y="84" width="38" height="38" rx="3" fill="#1b1f27" transform="rotate(45 309 103)"/>
+<text x="108" y="105" font-size="14" fill="#dfe7fb" text-anchor="middle" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">Pro Mini</text>
+<rect x="398" y="236" width="248" height="172" rx="8" fill="#1d3f86" stroke="#122a5c" stroke-width="2"/><rect x="412" y="284" width="220" height="110" rx="4" fill="#0a0d12"/>
+<text x="428" y="328" font-size="26" fill="#dff3ff" text-anchor="start" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">Hola!</text><text x="428" y="366" font-size="16" fill="#dff3ff" text-anchor="start" font-weight="400" font-family="Atkinson Hyperlegible,sans-serif">Soy tu MP3</text>
+<path d="M93.5 166V214H500V250" fill="none" stroke="#f3efe6" stroke-width="8" stroke-linejoin="round"/>
+<path d="M93.5 166V214H500V250" fill="none" stroke="#1d1d1d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M148.5 166V226H458V250" fill="none" stroke="#f3efe6" stroke-width="8" stroke-linejoin="round"/>
+<path d="M148.5 166V226H458V250" fill="none" stroke="#e23b2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M162.25 128V190H584V250" fill="none" stroke="#2a8be0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M189.75 128V202H542V250" fill="none" stroke="#f2a81b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="162.25" cy="128" r="6" fill="#f5d36b" stroke="#fff" stroke-width="2"/><text x="162.25" y="115" font-size="13" fill="#fff" text-anchor="middle" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">A4</text>
+<circle cx="189.75" cy="128" r="6" fill="#f5d36b" stroke="#fff" stroke-width="2"/><text x="189.75" y="115" font-size="13" fill="#fff" text-anchor="middle" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">A5</text>
+<circle cx="458" cy="252" r="5.5" fill="#f5d36b"/><text x="458" y="274" font-size="12" fill="#fff" text-anchor="middle" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">VDD</text>
+<circle cx="500" cy="252" r="5.5" fill="#f5d36b"/><text x="500" y="274" font-size="12" fill="#fff" text-anchor="middle" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">GND</text>
+<circle cx="542" cy="252" r="5.5" fill="#f5d36b"/><text x="542" y="274" font-size="12" fill="#fff" text-anchor="middle" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">SCK</text>
+<circle cx="584" cy="252" r="5.5" fill="#f5d36b"/><text x="584" y="274" font-size="12" fill="#fff" text-anchor="middle" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">SDA</text>
+<line x1="44" y1="272" x2="92" y2="272" stroke="#1d1d1d" stroke-width="6" stroke-linecap="round"/><text x="106" y="278" font-size="17" fill="#151a22" text-anchor="start" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">GND con GND</text>
+<line x1="44" y1="306" x2="92" y2="306" stroke="#e23b2e" stroke-width="6" stroke-linecap="round"/><text x="106" y="312" font-size="17" fill="#151a22" text-anchor="start" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">VCC con VDD</text>
+<line x1="44" y1="340" x2="92" y2="340" stroke="#f2a81b" stroke-width="6" stroke-linecap="round"/><text x="106" y="346" font-size="17" fill="#151a22" text-anchor="start" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">A5 con SCK</text>
+<line x1="44" y1="374" x2="92" y2="374" stroke="#2a8be0" stroke-width="6" stroke-linecap="round"/><text x="106" y="380" font-size="17" fill="#151a22" text-anchor="start" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">A4 con SDA</text>
+</svg>
+   <figcaption>Solo se dibujan los cables nuevos; el LED y los botones se quedan donde están. La pantalla está dibujada como la nuestra: VDD, GND, SCK, SDA. A4 y A5 pueden quedar en otro sitio de la placa: guíense por las letras.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band" id="pantalla">
+ <div class="wrap two">
+  <div>
+   <h2>Conectar la pantalla</h2>
+   <p>Son cuatro cables: dos llevan la corriente (<b>VDD</b> y <b>GND</b>) y dos llevan el mensaje. <b>SDA</b> lleva los datos y <b>SCK</b> marca el ritmo, como un tambor. En otras pantallas VDD se llama VCC y SCK se llama SCL: son lo mismo.</p>
+   <ol class="steps">
+    <li>Desconecten el USB y apaguen las pilas.</li>
+    <li>Busquen <b>A4</b> y <b>A5</b> en la Pro Mini. Casi siempre son dos huequitos hacia adentro, no en las filas de los bordes. Si están vacíos, <b>el adulto les suelda</b> un pin o un cable a cada uno; un cable solo metido en el hueco falla a cada rato.</li>
+    <li>Pongan la pantalla en una parte libre de la protoboard, con cada pin en una columna distinta.</li>
+    <li>Lean las letras de la pantalla y conecten: <b>GND</b> a la fila azul, <b>VDD</b> al pin VCC de la Pro Mini, <b>SCK</b> a A5 y <b>SDA</b> a A4.</li>
+    <li>Revisen otra vez VDD y GND, letra por letra. Ahora sí, conecten el USB.</li>
+   </ol>
+   <div class="warn"><b>VDD y GND al revés pueden dañar la pantalla.</b> Hay pantallas casi iguales que traen esos dos pines intercambiados. Y en la Pro Mini usen VCC, no RAW.</div>
+   <h3>Instalar la librería, una sola vez</h3>
+   <p>Una librería es código que alguien ya escribió y compartió. En el IDE abran Tools → Manage Libraries, busquen <b>U8g2</b> (de oliver) y presionen Install.</p>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Primer mensaje</h3>
+   <div class="code"><div><span>hola_pantalla.ino</span><button data-copy="c5" type="button">Copiar</button></div>
+<pre id="c5"><span class="c">// Etapa 3a: la pantalla dice hola</span>
+
+<span class="k">#include</span> <span class="n">&lt;U8g2lib.h&gt;</span>   <span class="c">// la libreria que sabe dibujar en la pantalla</span>
+
+U8G2_SH1106_128X64_NONAME_F_HW_I2C pantalla(U8G2_R0, U8X8_PIN_NONE);
+
+<span class="k">void</span> setup() {
+  pantalla.begin();                        <span class="c">// despertar la pantalla</span>
+  pantalla.clearBuffer();                  <span class="c">// hoja en blanco</span>
+  pantalla.setFont(u8g2_font_ncenB14_tr);  <span class="c">// letra grande</span>
+  pantalla.drawStr(<span class="n">0</span>, <span class="n">25</span>, <span class="n">"Hola!"</span>);        <span class="c">// x, y, texto</span>
+  pantalla.setFont(u8g2_font_ncenB08_tr);  <span class="c">// letra pequena</span>
+  pantalla.drawStr(<span class="n">0</span>, <span class="n">50</span>, <span class="n">"Soy tu MP3"</span>);
+  pantalla.sendBuffer();                   <span class="c">// mostrar la hoja</span>
+}
+
+<span class="k">void</span> loop() {
+  <span class="c">// nada: el mensaje se queda en la pantalla</span>
+}</pre></div>
+   <p><b>Para explicarle:</b> se dibuja en una hoja invisible y <code>sendBuffer</code> la muestra de un golpe. En <code>drawStr(0, 25, …)</code>, el primer número dice qué tan a la derecha va el texto y el segundo qué tan abajo. La pantalla mide 128 puntos de ancho por 64 de alto.</p>
+   <p>Al compilar sale el aviso <code>Low memory available</code>. Es normal: la hoja invisible ocupa la mitad de la memoria de la placa.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pantalla2" style="background:var(--card)">
+ <div class="wrap two">
+  <div>
+   <h2>La pantalla obedece a los botones</h2>
+   <ol class="steps">
+    <li>Cuando el saludo funcione, suban este programa. No hay que mover ningún cable.</li>
+    <li>Presionen siguiente y anterior: cambia el número de la canción.</li>
+    <li>Presionen play/pausa: cambian la palabra y la carita (diablito si suena, dormida en pausa) y se prende o se apaga el LED.</li>
+   </ol>
+   <p>Todavía no suena nada, pero ya se ve como un MP3. Los botones son los mismos de la etapa 2; lo nuevo es <code>dibujar</code>, que borra la hoja y la vuelve a escribir cada vez que algo cambia.</p>
+   <p><b>Para explicarle:</b> <code>setFont</code> es como cambiar de marcador: todo lo que escribas sale con ese marcador hasta que cojas otro. Las caritas son una letra más, y cada una tiene su código.</p>
+  </div>
+  <div>
+   <div class="code"><div><span>pantalla_botones.ino</span><button data-copy="c6" type="button">Copiar</button></div>
+<pre id="c6"><span class="c">// Etapa 3b: la pantalla obedece a los botones</span>
+
+<span class="k">#include</span> <span class="n">&lt;U8g2lib.h&gt;</span>
+
+U8G2_SH1106_128X64_NONAME_F_HW_I2C pantalla(U8G2_R0, U8X8_PIN_NONE);
+
+<span class="k">const int</span> LED = <span class="n">6</span>;
+<span class="k">const int</span> SIGUIENTE = <span class="n">2</span>;
+<span class="k">const int</span> PLAY = <span class="n">3</span>;
+<span class="k">const int</span> ANTERIOR = <span class="n">4</span>;
+<span class="k">const int</span> TOTAL = <span class="n">5</span>;     <span class="c">// cuantas canciones hay</span>
+
+<span class="k">bool</span> sonando = <span class="k">false</span>;
+<span class="k">int</span> cancion = <span class="n">1</span>;
+
+<span class="k">void</span> setup() {
+  pinMode(LED, OUTPUT);
+  pinMode(SIGUIENTE, INPUT_PULLUP);
+  pinMode(PLAY, INPUT_PULLUP);
+  pinMode(ANTERIOR, INPUT_PULLUP);
+  pantalla.begin();
+  dibujar();
+}
+
+<span class="k">void</span> loop() {
+  <span class="k">if</span> (digitalRead(PLAY) == LOW) {
+    sonando = !sonando;
+    digitalWrite(LED, sonando);
+    dibujar();
+    esperarSoltar(PLAY);
+  }
+  <span class="k">if</span> (digitalRead(SIGUIENTE) == LOW) {
+    cancion = cancion + <span class="n">1</span>;
+    <span class="k">if</span> (cancion &gt; TOTAL) cancion = <span class="n">1</span>;     <span class="c">// despues de la ultima, la primera</span>
+    dibujar();
+    esperarSoltar(SIGUIENTE);
+  }
+  <span class="k">if</span> (digitalRead(ANTERIOR) == LOW) {
+    cancion = cancion - <span class="n">1</span>;
+    <span class="k">if</span> (cancion &lt; <span class="n">1</span>) cancion = TOTAL;     <span class="c">// antes de la primera, la ultima</span>
+    dibujar();
+    esperarSoltar(ANTERIOR);
+  }
+}
+
+<span class="k">void</span> dibujar() {
+  pantalla.clearBuffer();
+
+  <span class="c">// 1. el titulo, con letra grande</span>
+  pantalla.setFont(u8g2_font_ncenB14_tr);
+  pantalla.setCursor(<span class="n">0</span>, <span class="n">20</span>);
+  pantalla.print(<span class="n">"Cancion "</span>);
+  pantalla.print(cancion);
+
+  <span class="c">// 2. el estado, con letra pequena</span>
+  pantalla.setFont(u8g2_font_ncenB08_tr);
+  pantalla.drawStr(<span class="n">0</span>, <span class="n">50</span>, sonando ? <span class="n">"Sonando"</span> : <span class="n">"Pausa"</span>);
+
+  <span class="c">// 3. la carita: diablito si suena, dormida en pausa</span>
+  pantalla.setFont(u8g2_font_unifont_t_emoticons);
+  pantalla.drawGlyphX2(<span class="n">94</span>, <span class="n">60</span>, sonando ? <span class="n">0x28</span> : <span class="n">0x54</span>);
+
+  pantalla.sendBuffer();
+}
+
+<span class="k">void</span> esperarSoltar(<span class="k">int</span> pin) {
+  delay(<span class="n">30</span>);
+  <span class="k">while</span> (digitalRead(pin) == LOW) {}
+  delay(<span class="n">30</span>);
+}</pre></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="retos3">
+ <div class="wrap">
+  <h2>Retos de la etapa 3</h2>
+  <div class="chal">
+   <div><b>Tu nombre</b>Que el saludo diga tu nombre. Para que salga la tilde, usa <code>drawUTF8</code> en vez de <code>drawStr</code> y cambia el final de la letra de <code>_tr</code> a <code>_tf</code>.</div>
+   <div><b>Muévelo</b>Cambia el 0 y el 25 hasta que el saludo quede en el centro.</div>
+   <div><b>Ponle marco</b>Agrega <code>pantalla.drawFrame(0, 0, 128, 64);</code> antes de <code>sendBuffer</code>.</div>
+   <div><b>Otra carita</b>Hay 128, de <code>0x20</code> a <code>0x9F</code>. Prueba <code>0x2E</code> (gafas), <code>0x2D</code> (enamorada) o <code>0x3B</code> (lengua afuera).</div>
+  </div>
+  <h3>Si algo falla</h3>
+  <details><summary>La pantalla queda negra</summary><p>Desconecten el USB. Revisen VDD y GND, y después que SDA vaya a A4 y SCK a A5. Si A4 y A5 no están soldados, esa es la causa más probable.</p></details>
+  <details><summary>Error “U8g2lib.h: No such file or directory”</summary><p>Falta la librería: Tools → Manage Libraries, busquen U8g2 e instálenla.</p></details>
+  <details><summary>Error “not in sync” y dice “Maximum is 32256 bytes”</summary><p>El IDE tiene escogida otra placa, como la Arduino Uno. En Tools → Board escojan Arduino Pro or Pro Mini y en Processor, ATmega328P (5V, 16 MHz). Con la placa correcta dice 30720.</p></details>
+  <details><summary>El texto sale corrido o con puntos locos en un borde</summary><p>La pantalla puede traer otro chip. En el programa cambien <code>SH1106</code> por <code>SSD1306</code> y vuelvan a subirlo.</p></details>
+  <details><summary>La pantalla se apaga o se congela al mover los cables</summary><p>Hay un cable flojo. Empujen bien los cuatro y presionen reset en la Pro Mini.</p></details>
+ </div>
+</section>
+
 <footer class="band">
  <div class="wrap">
   <h2 style="color:#fff">El camino completo</h2>
   <ul class="next">
-   <li>1 · LED que parpadea ✓</li><li>2 · Los 3 botones ✓</li><li>3 · Texto en la pantalla (sigue)</li><li>4 · Sonar una canción</li><li>5 · Volumen y todo junto</li>
+   <li>1 · LED que parpadea ✓</li><li>2 · Los 3 botones ✓</li><li>3 · Texto en la pantalla ✓</li><li>4 · Sonar una canción (sigue)</li><li>5 · Volumen y todo junto</li>
   </ul>
  </div>
 </footer>
